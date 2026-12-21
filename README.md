@@ -45,15 +45,10 @@ main -> production release  -> Coolify production
 
 Pull requests run quality checks, PostgreSQL 18 migration preflight, and a Docker build.
 Pushes to `dev`/`main` additionally publish an immutable GHCR image, then run that exact
-registry digest in smoke mode. Automatic Coolify deployment is guarded independently by:
-
-```text
-DEPLOY_DEV_ENABLED
-DEPLOY_PRODUCTION_ENABLED
-```
-
-Both switches stay `false` during bootstrap. The canonical release identity is the
-`ghcr.io/...@sha256:...` digest printed in the GitHub Actions Summary.
+registry digest in smoke mode. On main, the production job signs the push with
+HEL_DEPLOY_SIGNING_KEY and posts it to HEL_DEPLOY_ENDPOINT. Coolify builds the
+commit from Git using Dockerfile. Check deployment completion in Coolify.
+DEPLOY_DEV_ENABLED only affects dev. The former production flag is unused.
 
 ## Local development
 
