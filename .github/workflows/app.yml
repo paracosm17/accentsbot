@@ -397,6 +397,7 @@ jobs:
           request = urllib.request.Request(url, data=body, headers={
               "Content-Type": "application/json",
               "X-GitHub-Event": "push",
+              "User-Agent": "Smisla-CI/1.0",
               "X-Hub-Signature-256": "sha256=" + signature,
           })
           with urllib.request.build_opener(NoRedirect).open(request, timeout=45) as response:
