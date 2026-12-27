@@ -25,7 +25,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt ./
-RUN uv pip install --system --no-cache -r requirements.txt
+RUN uv pip install --system --require-hashes --only-binary :all: --no-cache -r requirements.txt
 
 COPY . .
 

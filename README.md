@@ -119,3 +119,7 @@ python -m scripts.db_verify --expected-users <count>
 The preflight validates the complete `user` column set, important PostgreSQL types,
 nullability, primary key, row count, and Alembic revision. It refuses to stamp an incompatible
 legacy schema.
+
+## Updating dependencies
+
+Edit direct dependencies in `pyproject.toml`, run `make lock`, and review the versions and hashes in `requirements.txt`. For a transitive update, append `--upgrade-package NAME` to the command shown by `make -n lock`. Run `make setup` and `make check` before release. The production image installs only wheels with matching SHA-256 hashes.

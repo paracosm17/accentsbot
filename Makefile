@@ -64,3 +64,7 @@ compose-up:
 
 compose-down:
 	docker compose -f compose.dev.yml down
+
+.PHONY: lock
+lock:
+	uv pip compile pyproject.toml --python-version 3.13.15 --generate-hashes --no-annotate --no-header --output-file requirements.txt
